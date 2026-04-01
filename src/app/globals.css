@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-navy-blue: #0A1628;
+  --color-electric-blue: #1A6FBF;
+  --color-light-grey: #F7F9FC;
+  --color-text-secondary: #6B7280;
+
+  --font-sans: var(--font-dm-sans), 'DM Sans', sans-serif;
+}
+
+:root {
+  --background: #FFFFFF;
+  --foreground: #0A1628;
+  --navy-blue: #0A1628;
+  --electric-blue: #1A6FBF;
+  --light-grey: #F7F9FC;
+  --text-secondary: #6B7280;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 16px; /* Patient friendly */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(26, 111, 191, 0.2);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(26, 111, 191, 0.4);
+}
+
+@layer utilities {
+  .text-gradient {
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    background-image: linear-gradient(to right, #0A1628, #1A6FBF);
+  }
+}
