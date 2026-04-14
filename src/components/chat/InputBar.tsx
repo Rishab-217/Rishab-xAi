@@ -72,9 +72,9 @@ const InputBar = ({ onSend, onVoiceStart, onVoiceStop, isRecording, selectedMode
            <div className="flex items-center gap-1.5 bg-gray-100/50 p-1 rounded-full border border-gray-200/50">
              <button 
                type="button"
-               onClick={() => onModelChange('gemini-1.5-flash')}
+               onClick={() => onModelChange('gemini-flash')}
                className={`px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest transition-all ${
-                 selectedModel === 'gemini-1.5-flash' 
+                 selectedModel === 'gemini-flash' 
                    ? 'bg-white text-electric-blue shadow-sm' 
                    : 'text-gray-400 hover:text-gray-600'
                }`}
@@ -83,9 +83,9 @@ const InputBar = ({ onSend, onVoiceStart, onVoiceStop, isRecording, selectedMode
              </button>
              <button 
                type="button"
-               onClick={() => onModelChange('gemini-1.5-pro')}
+               onClick={() => onModelChange('gemini-pro')}
                className={`px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest transition-all ${
-                 selectedModel === 'gemini-1.5-pro' 
+                 selectedModel === 'gemini-pro' 
                    ? 'bg-white text-electric-blue shadow-sm' 
                    : 'text-gray-400 hover:text-gray-600'
                }`}

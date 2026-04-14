@@ -18,7 +18,7 @@ const PhysioAILogo = () => (
 )
 
 const WelcomeScreen = ({ onStart }: { onStart: (mode: string, model: string) => void }) => {
-  const [selectedModel, setSelectedModel] = useState('gemini-1.5-flash')
+  const [selectedModel, setSelectedModel] = useState('gemini-flash')
   const [showAuthDialog, setShowAuthDialog] = useState(false)
   const router = useRouter()
 
@@ -90,9 +90,9 @@ const WelcomeScreen = ({ onStart }: { onStart: (mode: string, model: string) => 
         <div className="flex items-center justify-center gap-3 mb-2 scale-90 md:scale-100">
            <div className="flex items-center gap-1.5 bg-gray-100 p-1 rounded-full border border-gray-200">
              <button 
-               onClick={() => setSelectedModel('gemini-1.5-flash')}
+               onClick={() => setSelectedModel('gemini-flash')}
                className={`px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest transition-all ${
-                 selectedModel === 'gemini-1.5-flash' 
+                 selectedModel === 'gemini-flash' 
                    ? 'bg-white text-electric-blue shadow-md' 
                    : 'text-gray-400 hover:text-gray-600'
                }`}
@@ -100,9 +100,9 @@ const WelcomeScreen = ({ onStart }: { onStart: (mode: string, model: string) => 
                Flash (Fast)
              </button>
              <button 
-               onClick={() => setSelectedModel('gemini-1.5-pro')}
+               onClick={() => setSelectedModel('gemini-pro')}
                className={`px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest transition-all ${
-                 selectedModel === 'gemini-1.5-pro' 
+                 selectedModel === 'gemini-pro' 
                    ? 'bg-white text-electric-blue shadow-md' 
                    : 'text-gray-400 hover:text-gray-600'
                }`}
