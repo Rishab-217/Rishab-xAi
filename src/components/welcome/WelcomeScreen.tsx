@@ -2,11 +2,12 @@
 
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Instagram, Linkedin, Twitter, ExternalLink } from 'lucide-react'
+import { Instagram, Linkedin, ExternalLink } from 'lucide-react'
 import ModeSelector from './ModeSelector'
 import QuickChips from './QuickChips'
 import { useRouter } from 'next/navigation'
 import Dialog from '../ui/Dialog'
+import Toast from '../ui/Toast'
 
 const PhysioAILogo = () => (
   <div className="w-12 h-12 md:w-14 md:h-14 bg-black rounded-2xl shadow-2xl shadow-black/40 flex flex-col items-center justify-center p-1.5 border border-white/5 transform hover:scale-105 transition-all duration-300 overflow-hidden leading-none select-none">
@@ -20,6 +21,7 @@ const PhysioAILogo = () => (
 const WelcomeScreen = ({ onStart }: { onStart: (mode: string, model: string) => void }) => {
   const [selectedModel, setSelectedModel] = useState('gemini-1.5-flash')
   const [showAuthDialog, setShowAuthDialog] = useState(false)
+  const [showToast, setShowToast] = useState(false)
   const router = useRouter()
 
   const handleGuardedStart = (mode: string, model: string) => {
@@ -32,6 +34,12 @@ const WelcomeScreen = ({ onStart }: { onStart: (mode: string, model: string) => 
   }
   return (
     <>
+      <Toast 
+        isVisible={showToast}
+        onClose={() => setShowToast(false)}
+        message="Pro (Smart) mode is coming soon! 🚀"
+        type="info"
+      />
       <Dialog 
         isOpen={showAuthDialog}
         onClose={() => setShowAuthDialog(false)}
@@ -79,8 +87,8 @@ const WelcomeScreen = ({ onStart }: { onStart: (mode: string, model: string) => 
           Namaste! 🙏
         </h1>
         <p className="text-base md:text-xl text-gray-500 mb-0.5">
-          I'm <span className="text-electric-blue font-black">RehabX AI</span> —
-          India's First AI Physiotherapy Advisor
+          I&apos;m <span className="text-electric-blue font-black">RehabX AI</span> —
+          India&apos;s First AI Physiotherapy Advisor
         </p>
         <p className="text-[12px] md:text-sm text-gray-400 font-medium mb-4">
           How can I help you today? 💙
@@ -100,11 +108,11 @@ const WelcomeScreen = ({ onStart }: { onStart: (mode: string, model: string) => 
                Flash (Fast)
              </button>
              <button 
-               onClick={() => setSelectedModel('gemini-1.5-pro')}
+               onClick={() => setShowToast(true)}
                className={`px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest transition-all ${
                  selectedModel === 'gemini-1.5-pro' 
                    ? 'bg-white text-electric-blue shadow-md' 
-                   : 'text-gray-400 hover:text-gray-600'
+                   : 'text-gray-400 hover:text-gray-600 opacity-50 cursor-not-allowed'
                }`}
              >
                Pro (Smart)
@@ -134,18 +142,18 @@ const WelcomeScreen = ({ onStart }: { onStart: (mode: string, model: string) => 
           <div className="h-px w-4 bg-gray-100" />
         </div>
         <div className="flex items-center gap-4">
-          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" 
+          <a href="https://www.instagram.com/rehabxai?igsh=MXR3d2dld3Z2Mzl1cQ==" target="_blank" rel="noopener noreferrer" 
              className="w-8 h-8 flex items-center justify-center rounded-xl bg-white border border-gray-100 shadow-sm text-gray-400 hover:text-pink-500 hover:border-pink-100 hover:scale-110 transition-all duration-300">
             <Instagram className="w-4 h-4" />
           </a>
-          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer"
+          <a href="https://www.linkedin.com/company/rehab-x-ai/" target="_blank" rel="noopener noreferrer"
              className="w-8 h-8 flex items-center justify-center rounded-xl bg-white border border-gray-100 shadow-sm text-gray-400 hover:text-blue-600 hover:border-blue-100 hover:scale-110 transition-all duration-300">
             <Linkedin className="w-4 h-4" />
           </a>
-          <a href="https://twitter.com" target="_blank" rel="noopener noreferrer"
+          {/* <a href="https://twitter.com" target="_blank" rel="noopener noreferrer"
              className="w-8 h-8 flex items-center justify-center rounded-xl bg-white border border-gray-100 shadow-sm text-gray-400 hover:text-black hover:border-black/10 hover:scale-110 transition-all duration-300">
             <Twitter className="w-4 h-4" />
-          </a>
+          </a> */}
           <a href="https://www.physiodietfitcare.com" target="_blank" rel="noopener noreferrer"
              className="w-8 h-8 flex items-center justify-center rounded-xl bg-white border border-gray-100 shadow-sm text-gray-400 hover:text-electric-blue hover:border-blue-100 hover:scale-110 transition-all duration-300">
             <ExternalLink className="w-4 h-4" />

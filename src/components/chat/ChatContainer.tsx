@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useRef, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 import MessageBubble from './MessageBubble'
 import InputBar from './InputBar'
 import TypingIndicator from './TypingIndicator'
@@ -302,7 +302,13 @@ const ChatContainer = ({ initialMode, initialModel, onReset }: ChatContainerProp
               onVoiceStop={stopRecording}
               isRecording={isRecording}
               selectedModel={selectedModel}
-              onModelChange={setSelectedModel}
+              onModelChange={(model) => {
+                if (model === 'gemini-1.5-pro') {
+                  setToast({ isVisible: true, message: 'Pro (Smart) mode is coming soon! 🚀', type: 'info' })
+                } else {
+                  setSelectedModel(model)
+                }
+              }}
             />
           </div>
         </div>

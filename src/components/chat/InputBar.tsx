@@ -87,7 +87,7 @@ const InputBar = ({ onSend, onVoiceStart, onVoiceStop, isRecording, selectedMode
                className={`px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest transition-all ${
                  selectedModel === 'gemini-1.5-pro' 
                    ? 'bg-white text-electric-blue shadow-sm' 
-                   : 'text-gray-400 hover:text-gray-600'
+                   : 'text-gray-400 hover:text-gray-600 opacity-50 cursor-not-allowed'
                }`}
              >
                Pro
