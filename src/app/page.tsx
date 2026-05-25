@@ -8,7 +8,7 @@ import ChatContainer from '@/components/chat/ChatContainer'
 export default function Home() {
   const [isChatStarted, setIsChatStarted] = useState(false)
   const [mode, setMode] = useState<string>('patient')
-  const [selectedModel, setSelectedModel] = useState<string>('gemini-1.5-flash')
+  const [selectedModel, setSelectedModel] = useState<string>('gemini-flash')
 
   const handleStartChat = (selectedMode: string, model: string) => {
     setMode(selectedMode)

@@ -207,8 +207,10 @@ export async function POST(req: NextRequest) {
             );
         }
 
-        // OpenRouter model IDs (using 2.0 Flash for maximum availability)
-        const selectedModel = (model === 'gemini-1.5-pro') ? 'google/gemini-pro-1.5' : 'google/gemini-2.0-flash-001';
+        // OpenRouter model IDs (upgraded to Gemini 3.1 for 2026 performance)
+        const selectedModel = (model === 'gemini-1.5-pro' || model === 'gemini-pro') 
+            ? 'google/gemini-3.1-pro-preview' 
+            : 'google/gemini-3-flash-preview';
 
         const systemPrompt = `${getSystemPrompt(mode)}
         
