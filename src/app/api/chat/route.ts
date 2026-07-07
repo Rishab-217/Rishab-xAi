@@ -199,7 +199,7 @@ export async function POST(req: NextRequest) {
     try {
         const { messages, mode, language, model, attachments, userId, chatId } = await req.json();
         
-        const apiKey = (process.env.OPENROUTER_API_KEY?.trim() || process.env.GROQ_API_KEY?.trim()) || "";
+        const apiKey = (process.env.OPENROUTER_API_KEY?.trim() || process.env.GEMINI_API_KEY?.trim() || process.env.GROQ_API_KEY?.trim()) || "";
         if (!apiKey) {
             return NextResponse.json(
                 { content: "No AI provider API key is configured. Please set OPENROUTER_API_KEY or GROQ_API_KEY in your environment variables." },
