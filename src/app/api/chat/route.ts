@@ -199,18 +199,20 @@ export async function POST(req: NextRequest) {
     try {
         const { messages, mode, language, model, attachments, userId, chatId } = await req.json();
         
-        const apiKey = process.env.OPENROUTER_API_KEY || process.env.GEMINI_API_KEY;
+        const apiKey = (process.env.OPENROUTER_API_KEY?.trim() || process.env.GROQ_API_KEY?.trim()) || "";
         if (!apiKey) {
             return NextResponse.json(
-                { content: "API key is not configured. Please add it to your environment variables." },
+                { content: "No AI provider API key is configured. Please set OPENROUTER_API_KEY or GROQ_API_KEY in your environment variables." },
                 { status: 500 }
             );
         }
 
-        // OpenRouter model IDs (upgraded to Gemini 3.1 for 2026 performance)
-        const selectedModel = (model === 'gemini-1.5-pro' || model === 'gemini-pro') 
-            ? 'google/gemini-3.1-pro-preview' 
-            : 'google/gemini-3-flash-preview';
+        const provider = apiKey.startsWith('gsk_') ? 'groq' : 'openrouter';
+        const selectedModel = provider === 'groq'
+            ? 'llama-3.3-70b-versatile'
+            : ((model === 'gemini-1.5-pro' || model === 'gemini-pro')
+                ? 'google/gemini-3.1-pro-preview'
+                : 'google/gemini-3-flash-preview');
 
         const systemPrompt = `${getSystemPrompt(mode)}
         
@@ -256,21 +258,41 @@ STRICT RESPONSE STRUCTURE:
             })
         ];
 
-        const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-            method: "POST",
-            headers: {
-                "Authorization": `Bearer ${apiKey}`,
-                "HTTP-Referer": "https://physioai.online",
-                "X-Title": "RehabX AI",
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                model: selectedModel,
-                messages: openRouterMessages,
-                temperature: 0.7,
-                max_tokens: 1024
-            })
-        });
+        const response = await fetch(
+            provider === 'groq'
+                ? "https://api.groq.com/openai/v1/chat/completions"
+                : "https://openrouter.ai/api/v1/chat/completions",
+            {
+                method: "POST",
+                headers: {
+                    "Authorization": `Bearer ${apiKey}`,
+                    ...(provider === 'openrouter'
+                        ? {
+                            "HTTP-Referer": "https://physioai.online",
+                            "X-Title": "RehabX AI"
+                        }
+                        : {}),
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(
+                    provider === 'groq'
+                        ? {
+                            model: selectedModel,
+                            messages: openRouterMessages,
+                            temperature: 0.7,
+                            max_completion_tokens: 1024,
+                            top_p: 1,
+                            stream: false
+                        }
+                        : {
+                            model: selectedModel,
+                            messages: openRouterMessages,
+                            temperature: 0.7,
+                            max_tokens: 1024
+                        }
+                )
+            }
+        );
 
         const data = await response.json();
 
